@@ -55,6 +55,11 @@ export type EndpointsGoogleChromeConnector = import("./endpointsGoogleChromeConn
 export const EndpointsGoogleChromeConnector: typeof import("./endpointsGoogleChromeConnector").EndpointsGoogleChromeConnector = null as any;
 utilities.lazyLoad(exports, ["EndpointsGoogleChromeConnector"], () => require("./endpointsGoogleChromeConnector"));
 
+export { EndpointsMicrosoftIntuneConnectorArgs, EndpointsMicrosoftIntuneConnectorState } from "./endpointsMicrosoftIntuneConnector";
+export type EndpointsMicrosoftIntuneConnector = import("./endpointsMicrosoftIntuneConnector").EndpointsMicrosoftIntuneConnector;
+export const EndpointsMicrosoftIntuneConnector: typeof import("./endpointsMicrosoftIntuneConnector").EndpointsMicrosoftIntuneConnector = null as any;
+utilities.lazyLoad(exports, ["EndpointsMicrosoftIntuneConnector"], () => require("./endpointsMicrosoftIntuneConnector"));
+
 export { EnterpriseLicenseArgs, EnterpriseLicenseState } from "./enterpriseLicense";
 export type EnterpriseLicense = import("./enterpriseLicense").EnterpriseLicense;
 export const EnterpriseLicense: typeof import("./enterpriseLicense").EnterpriseLicense = null as any;
@@ -413,15 +418,20 @@ export type ProviderWsFederation = import("./providerWsFederation").ProviderWsFe
 export const ProviderWsFederation: typeof import("./providerWsFederation").ProviderWsFederation = null as any;
 utilities.lazyLoad(exports, ["ProviderWsFederation"], () => require("./providerWsFederation"));
 
-export { RacEndpointArgs, RacEndpointState } from "./racEndpoint";
-export type RacEndpoint = import("./racEndpoint").RacEndpoint;
-export const RacEndpoint: typeof import("./racEndpoint").RacEndpoint = null as any;
-utilities.lazyLoad(exports, ["RacEndpoint"], () => require("./racEndpoint"));
+export { RbacCustomPermissionArgs, RbacCustomPermissionState } from "./rbacCustomPermission";
+export type RbacCustomPermission = import("./rbacCustomPermission").RbacCustomPermission;
+export const RbacCustomPermission: typeof import("./rbacCustomPermission").RbacCustomPermission = null as any;
+utilities.lazyLoad(exports, ["RbacCustomPermission"], () => require("./rbacCustomPermission"));
 
 export { RbacInitialPermissionsArgs, RbacInitialPermissionsState } from "./rbacInitialPermissions";
 export type RbacInitialPermissions = import("./rbacInitialPermissions").RbacInitialPermissions;
 export const RbacInitialPermissions: typeof import("./rbacInitialPermissions").RbacInitialPermissions = null as any;
 utilities.lazyLoad(exports, ["RbacInitialPermissions"], () => require("./rbacInitialPermissions"));
+
+export { RbacPermissionCheckArgs, RbacPermissionCheckState } from "./rbacPermissionCheck";
+export type RbacPermissionCheck = import("./rbacPermissionCheck").RbacPermissionCheck;
+export const RbacPermissionCheck: typeof import("./rbacPermissionCheck").RbacPermissionCheck = null as any;
+utilities.lazyLoad(exports, ["RbacPermissionCheck"], () => require("./rbacPermissionCheck"));
 
 export { RbacPermissionRoleArgs, RbacPermissionRoleState } from "./rbacPermissionRole";
 export type RbacPermissionRole = import("./rbacPermissionRole").RbacPermissionRole;
@@ -653,6 +663,11 @@ export type User = import("./user").User;
 export const User: typeof import("./user").User = null as any;
 utilities.lazyLoad(exports, ["User"], () => require("./user"));
 
+export { UserExpirationRuleArgs, UserExpirationRuleState } from "./userExpirationRule";
+export type UserExpirationRule = import("./userExpirationRule").UserExpirationRule;
+export const UserExpirationRule: typeof import("./userExpirationRule").UserExpirationRule = null as any;
+utilities.lazyLoad(exports, ["UserExpirationRule"], () => require("./userExpirationRule"));
+
 export { UserOffboardingArgs, UserOffboardingState } from "./userOffboarding";
 export type UserOffboarding = import("./userOffboarding").UserOffboarding;
 export const UserOffboarding: typeof import("./userOffboarding").UserOffboarding = null as any;
@@ -692,6 +707,8 @@ const _module = {
                 return new EndpointsDeviceAccessGroup(name, <any>undefined, { urn })
             case "authentik:index/endpointsGoogleChromeConnector:EndpointsGoogleChromeConnector":
                 return new EndpointsGoogleChromeConnector(name, <any>undefined, { urn })
+            case "authentik:index/endpointsMicrosoftIntuneConnector:EndpointsMicrosoftIntuneConnector":
+                return new EndpointsMicrosoftIntuneConnector(name, <any>undefined, { urn })
             case "authentik:index/enterpriseLicense:EnterpriseLicense":
                 return new EnterpriseLicense(name, <any>undefined, { urn })
             case "authentik:index/eventRule:EventRule":
@@ -782,10 +799,12 @@ const _module = {
                 return new ProviderSsf(name, <any>undefined, { urn })
             case "authentik:index/providerWsFederation:ProviderWsFederation":
                 return new ProviderWsFederation(name, <any>undefined, { urn })
-            case "authentik:index/racEndpoint:RacEndpoint":
-                return new RacEndpoint(name, <any>undefined, { urn })
+            case "authentik:index/rbacCustomPermission:RbacCustomPermission":
+                return new RbacCustomPermission(name, <any>undefined, { urn })
             case "authentik:index/rbacInitialPermissions:RbacInitialPermissions":
                 return new RbacInitialPermissions(name, <any>undefined, { urn })
+            case "authentik:index/rbacPermissionCheck:RbacPermissionCheck":
+                return new RbacPermissionCheck(name, <any>undefined, { urn })
             case "authentik:index/rbacPermissionRole:RbacPermissionRole":
                 return new RbacPermissionRole(name, <any>undefined, { urn })
             case "authentik:index/rbacPermissionUser:RbacPermissionUser":
@@ -878,6 +897,8 @@ const _module = {
                 return new Token(name, <any>undefined, { urn })
             case "authentik:index/user:User":
                 return new User(name, <any>undefined, { urn })
+            case "authentik:index/userExpirationRule:UserExpirationRule":
+                return new UserExpirationRule(name, <any>undefined, { urn })
             case "authentik:index/userOffboarding:UserOffboarding":
                 return new UserOffboarding(name, <any>undefined, { urn })
             default:
@@ -895,6 +916,7 @@ pulumi.runtime.registerResourceModule("authentik", "index/endpointsConnectorAgen
 pulumi.runtime.registerResourceModule("authentik", "index/endpointsConnectorAgentEnrollmentToken", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/endpointsDeviceAccessGroup", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/endpointsGoogleChromeConnector", _module)
+pulumi.runtime.registerResourceModule("authentik", "index/endpointsMicrosoftIntuneConnector", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/enterpriseLicense", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/eventRule", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/eventTransport", _module)
@@ -940,8 +962,9 @@ pulumi.runtime.registerResourceModule("authentik", "index/providerSaml", _module
 pulumi.runtime.registerResourceModule("authentik", "index/providerScim", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/providerSsf", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/providerWsFederation", _module)
-pulumi.runtime.registerResourceModule("authentik", "index/racEndpoint", _module)
+pulumi.runtime.registerResourceModule("authentik", "index/rbacCustomPermission", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/rbacInitialPermissions", _module)
+pulumi.runtime.registerResourceModule("authentik", "index/rbacPermissionCheck", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/rbacPermissionRole", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/rbacPermissionUser", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/rbacRole", _module)
@@ -988,6 +1011,7 @@ pulumi.runtime.registerResourceModule("authentik", "index/systemSettings", _modu
 pulumi.runtime.registerResourceModule("authentik", "index/taskSchedule", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/token", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/user", _module)
+pulumi.runtime.registerResourceModule("authentik", "index/userExpirationRule", _module)
 pulumi.runtime.registerResourceModule("authentik", "index/userOffboarding", _module)
 pulumi.runtime.registerResourcePackage("authentik", {
     version: utilities.getVersion(),

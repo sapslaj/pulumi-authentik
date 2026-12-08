@@ -48,6 +48,10 @@ export class SystemSettings extends pulumi.CustomResource {
      */
     declare public readonly avatars: pulumi.Output<string | undefined>;
     /**
+     * Base URL under which this authentik instance is reachable, e.g. `https://authentik.company`. If not set, the value configured in authentik is kept. Generated.
+     */
+    declare public readonly baseUrl: pulumi.Output<string>;
+    /**
      * Format: hours=1;minutes=2;seconds=3. Defaults to `minutes=30`.
      */
     declare public readonly defaultTokenDuration: pulumi.Output<string | undefined>;
@@ -72,7 +76,7 @@ export class SystemSettings extends pulumi.CustomResource {
      */
     declare public readonly eventRetention: pulumi.Output<string | undefined>;
     /**
-     * JSON format expected. Use `jsonencode()` to pass objects. Defaults to `{<span pulumi-lang-nodejs=""coreDefaultAppAccess"" pulumi-lang-dotnet=""CoreDefaultAppAccess"" pulumi-lang-go=""coreDefaultAppAccess"" pulumi-lang-python=""core_default_app_access"" pulumi-lang-yaml=""coreDefaultAppAccess"" pulumi-lang-java=""coreDefaultAppAccess"" pulumi-lang-hcl=""core_default_app_access"">"coreDefaultAppAccess"</span>:false,<span pulumi-lang-nodejs=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-dotnet=""EnterpriseAuditIncludeExpandedDiff"" pulumi-lang-go=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-python=""enterprise_audit_include_expanded_diff"" pulumi-lang-yaml=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-java=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-hcl=""enterprise_audit_include_expanded_diff"">"enterpriseAuditIncludeExpandedDiff"</span>:false,<span pulumi-lang-nodejs=""flowsContinuousLogin"" pulumi-lang-dotnet=""FlowsContinuousLogin"" pulumi-lang-go=""flowsContinuousLogin"" pulumi-lang-python=""flows_continuous_login"" pulumi-lang-yaml=""flowsContinuousLogin"" pulumi-lang-java=""flowsContinuousLogin"" pulumi-lang-hcl=""flows_continuous_login"">"flowsContinuousLogin"</span>:false,<span pulumi-lang-nodejs=""flowsRefreshOthers"" pulumi-lang-dotnet=""FlowsRefreshOthers"" pulumi-lang-go=""flowsRefreshOthers"" pulumi-lang-python=""flows_refresh_others"" pulumi-lang-yaml=""flowsRefreshOthers"" pulumi-lang-java=""flowsRefreshOthers"" pulumi-lang-hcl=""flows_refresh_others"">"flowsRefreshOthers"</span>:false}`.
+     * JSON format expected. Use `jsonencode()` to pass objects. Defaults to `{<span pulumi-lang-nodejs=""coreDefaultAppAccess"" pulumi-lang-dotnet=""CoreDefaultAppAccess"" pulumi-lang-go=""coreDefaultAppAccess"" pulumi-lang-python=""core_default_app_access"" pulumi-lang-yaml=""coreDefaultAppAccess"" pulumi-lang-java=""coreDefaultAppAccess"" pulumi-lang-hcl=""core_default_app_access"">"coreDefaultAppAccess"</span>:false,<span pulumi-lang-nodejs=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-dotnet=""EnterpriseAuditIncludeExpandedDiff"" pulumi-lang-go=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-python=""enterprise_audit_include_expanded_diff"" pulumi-lang-yaml=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-java=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-hcl=""enterprise_audit_include_expanded_diff"">"enterpriseAuditIncludeExpandedDiff"</span>:false,<span pulumi-lang-nodejs=""flowsContinuousLogin"" pulumi-lang-dotnet=""FlowsContinuousLogin"" pulumi-lang-go=""flowsContinuousLogin"" pulumi-lang-python=""flows_continuous_login"" pulumi-lang-yaml=""flowsContinuousLogin"" pulumi-lang-java=""flowsContinuousLogin"" pulumi-lang-hcl=""flows_continuous_login"">"flowsContinuousLogin"</span>:false,<span pulumi-lang-nodejs=""rbacCustomPermissions"" pulumi-lang-dotnet=""RbacCustomPermissions"" pulumi-lang-go=""rbacCustomPermissions"" pulumi-lang-python=""rbac_custom_permissions"" pulumi-lang-yaml=""rbacCustomPermissions"" pulumi-lang-java=""rbacCustomPermissions"" pulumi-lang-hcl=""rbac_custom_permissions"">"rbacCustomPermissions"</span>:false}`.
      */
     declare public readonly flags: pulumi.Output<string | undefined>;
     declare public readonly footerLinks: pulumi.Output<{[key: string]: string}[] | undefined>;
@@ -116,6 +120,7 @@ export class SystemSettings extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as SystemSettingsState | undefined;
             resourceInputs["avatars"] = state?.avatars;
+            resourceInputs["baseUrl"] = state?.baseUrl;
             resourceInputs["defaultTokenDuration"] = state?.defaultTokenDuration;
             resourceInputs["defaultTokenLength"] = state?.defaultTokenLength;
             resourceInputs["defaultUserChangeEmail"] = state?.defaultUserChangeEmail;
@@ -134,6 +139,7 @@ export class SystemSettings extends pulumi.CustomResource {
         } else {
             const args = argsOrState as SystemSettingsArgs | undefined;
             resourceInputs["avatars"] = args?.avatars;
+            resourceInputs["baseUrl"] = args?.baseUrl;
             resourceInputs["defaultTokenDuration"] = args?.defaultTokenDuration;
             resourceInputs["defaultTokenLength"] = args?.defaultTokenLength;
             resourceInputs["defaultUserChangeEmail"] = args?.defaultUserChangeEmail;
@@ -164,6 +170,10 @@ export interface SystemSettingsState {
      */
     avatars?: pulumi.Input<string | undefined>;
     /**
+     * Base URL under which this authentik instance is reachable, e.g. `https://authentik.company`. If not set, the value configured in authentik is kept. Generated.
+     */
+    baseUrl?: pulumi.Input<string | undefined>;
+    /**
      * Format: hours=1;minutes=2;seconds=3. Defaults to `minutes=30`.
      */
     defaultTokenDuration?: pulumi.Input<string | undefined>;
@@ -188,7 +198,7 @@ export interface SystemSettingsState {
      */
     eventRetention?: pulumi.Input<string | undefined>;
     /**
-     * JSON format expected. Use `jsonencode()` to pass objects. Defaults to `{<span pulumi-lang-nodejs=""coreDefaultAppAccess"" pulumi-lang-dotnet=""CoreDefaultAppAccess"" pulumi-lang-go=""coreDefaultAppAccess"" pulumi-lang-python=""core_default_app_access"" pulumi-lang-yaml=""coreDefaultAppAccess"" pulumi-lang-java=""coreDefaultAppAccess"" pulumi-lang-hcl=""core_default_app_access"">"coreDefaultAppAccess"</span>:false,<span pulumi-lang-nodejs=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-dotnet=""EnterpriseAuditIncludeExpandedDiff"" pulumi-lang-go=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-python=""enterprise_audit_include_expanded_diff"" pulumi-lang-yaml=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-java=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-hcl=""enterprise_audit_include_expanded_diff"">"enterpriseAuditIncludeExpandedDiff"</span>:false,<span pulumi-lang-nodejs=""flowsContinuousLogin"" pulumi-lang-dotnet=""FlowsContinuousLogin"" pulumi-lang-go=""flowsContinuousLogin"" pulumi-lang-python=""flows_continuous_login"" pulumi-lang-yaml=""flowsContinuousLogin"" pulumi-lang-java=""flowsContinuousLogin"" pulumi-lang-hcl=""flows_continuous_login"">"flowsContinuousLogin"</span>:false,<span pulumi-lang-nodejs=""flowsRefreshOthers"" pulumi-lang-dotnet=""FlowsRefreshOthers"" pulumi-lang-go=""flowsRefreshOthers"" pulumi-lang-python=""flows_refresh_others"" pulumi-lang-yaml=""flowsRefreshOthers"" pulumi-lang-java=""flowsRefreshOthers"" pulumi-lang-hcl=""flows_refresh_others"">"flowsRefreshOthers"</span>:false}`.
+     * JSON format expected. Use `jsonencode()` to pass objects. Defaults to `{<span pulumi-lang-nodejs=""coreDefaultAppAccess"" pulumi-lang-dotnet=""CoreDefaultAppAccess"" pulumi-lang-go=""coreDefaultAppAccess"" pulumi-lang-python=""core_default_app_access"" pulumi-lang-yaml=""coreDefaultAppAccess"" pulumi-lang-java=""coreDefaultAppAccess"" pulumi-lang-hcl=""core_default_app_access"">"coreDefaultAppAccess"</span>:false,<span pulumi-lang-nodejs=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-dotnet=""EnterpriseAuditIncludeExpandedDiff"" pulumi-lang-go=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-python=""enterprise_audit_include_expanded_diff"" pulumi-lang-yaml=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-java=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-hcl=""enterprise_audit_include_expanded_diff"">"enterpriseAuditIncludeExpandedDiff"</span>:false,<span pulumi-lang-nodejs=""flowsContinuousLogin"" pulumi-lang-dotnet=""FlowsContinuousLogin"" pulumi-lang-go=""flowsContinuousLogin"" pulumi-lang-python=""flows_continuous_login"" pulumi-lang-yaml=""flowsContinuousLogin"" pulumi-lang-java=""flowsContinuousLogin"" pulumi-lang-hcl=""flows_continuous_login"">"flowsContinuousLogin"</span>:false,<span pulumi-lang-nodejs=""rbacCustomPermissions"" pulumi-lang-dotnet=""RbacCustomPermissions"" pulumi-lang-go=""rbacCustomPermissions"" pulumi-lang-python=""rbac_custom_permissions"" pulumi-lang-yaml=""rbacCustomPermissions"" pulumi-lang-java=""rbacCustomPermissions"" pulumi-lang-hcl=""rbac_custom_permissions"">"rbacCustomPermissions"</span>:false}`.
      */
     flags?: pulumi.Input<string | undefined>;
     footerLinks?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
@@ -228,6 +238,10 @@ export interface SystemSettingsArgs {
      */
     avatars?: pulumi.Input<string | undefined>;
     /**
+     * Base URL under which this authentik instance is reachable, e.g. `https://authentik.company`. If not set, the value configured in authentik is kept. Generated.
+     */
+    baseUrl?: pulumi.Input<string | undefined>;
+    /**
      * Format: hours=1;minutes=2;seconds=3. Defaults to `minutes=30`.
      */
     defaultTokenDuration?: pulumi.Input<string | undefined>;
@@ -252,7 +266,7 @@ export interface SystemSettingsArgs {
      */
     eventRetention?: pulumi.Input<string | undefined>;
     /**
-     * JSON format expected. Use `jsonencode()` to pass objects. Defaults to `{<span pulumi-lang-nodejs=""coreDefaultAppAccess"" pulumi-lang-dotnet=""CoreDefaultAppAccess"" pulumi-lang-go=""coreDefaultAppAccess"" pulumi-lang-python=""core_default_app_access"" pulumi-lang-yaml=""coreDefaultAppAccess"" pulumi-lang-java=""coreDefaultAppAccess"" pulumi-lang-hcl=""core_default_app_access"">"coreDefaultAppAccess"</span>:false,<span pulumi-lang-nodejs=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-dotnet=""EnterpriseAuditIncludeExpandedDiff"" pulumi-lang-go=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-python=""enterprise_audit_include_expanded_diff"" pulumi-lang-yaml=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-java=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-hcl=""enterprise_audit_include_expanded_diff"">"enterpriseAuditIncludeExpandedDiff"</span>:false,<span pulumi-lang-nodejs=""flowsContinuousLogin"" pulumi-lang-dotnet=""FlowsContinuousLogin"" pulumi-lang-go=""flowsContinuousLogin"" pulumi-lang-python=""flows_continuous_login"" pulumi-lang-yaml=""flowsContinuousLogin"" pulumi-lang-java=""flowsContinuousLogin"" pulumi-lang-hcl=""flows_continuous_login"">"flowsContinuousLogin"</span>:false,<span pulumi-lang-nodejs=""flowsRefreshOthers"" pulumi-lang-dotnet=""FlowsRefreshOthers"" pulumi-lang-go=""flowsRefreshOthers"" pulumi-lang-python=""flows_refresh_others"" pulumi-lang-yaml=""flowsRefreshOthers"" pulumi-lang-java=""flowsRefreshOthers"" pulumi-lang-hcl=""flows_refresh_others"">"flowsRefreshOthers"</span>:false}`.
+     * JSON format expected. Use `jsonencode()` to pass objects. Defaults to `{<span pulumi-lang-nodejs=""coreDefaultAppAccess"" pulumi-lang-dotnet=""CoreDefaultAppAccess"" pulumi-lang-go=""coreDefaultAppAccess"" pulumi-lang-python=""core_default_app_access"" pulumi-lang-yaml=""coreDefaultAppAccess"" pulumi-lang-java=""coreDefaultAppAccess"" pulumi-lang-hcl=""core_default_app_access"">"coreDefaultAppAccess"</span>:false,<span pulumi-lang-nodejs=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-dotnet=""EnterpriseAuditIncludeExpandedDiff"" pulumi-lang-go=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-python=""enterprise_audit_include_expanded_diff"" pulumi-lang-yaml=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-java=""enterpriseAuditIncludeExpandedDiff"" pulumi-lang-hcl=""enterprise_audit_include_expanded_diff"">"enterpriseAuditIncludeExpandedDiff"</span>:false,<span pulumi-lang-nodejs=""flowsContinuousLogin"" pulumi-lang-dotnet=""FlowsContinuousLogin"" pulumi-lang-go=""flowsContinuousLogin"" pulumi-lang-python=""flows_continuous_login"" pulumi-lang-yaml=""flowsContinuousLogin"" pulumi-lang-java=""flowsContinuousLogin"" pulumi-lang-hcl=""flows_continuous_login"">"flowsContinuousLogin"</span>:false,<span pulumi-lang-nodejs=""rbacCustomPermissions"" pulumi-lang-dotnet=""RbacCustomPermissions"" pulumi-lang-go=""rbacCustomPermissions"" pulumi-lang-python=""rbac_custom_permissions"" pulumi-lang-yaml=""rbacCustomPermissions"" pulumi-lang-java=""rbacCustomPermissions"" pulumi-lang-hcl=""rbac_custom_permissions"">"rbacCustomPermissions"</span>:false}`.
      */
     flags?: pulumi.Input<string | undefined>;
     footerLinks?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;

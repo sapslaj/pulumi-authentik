@@ -44,8 +44,17 @@ export class ProviderScim extends pulumi.CustomResource {
     }
 
     /**
+     * Password used for Basic authentication
+     */
+    declare public readonly authBasicPassword: pulumi.Output<string | undefined>;
+    /**
+     * Username used for Basic authentication
+     */
+    declare public readonly authBasicUser: pulumi.Output<string | undefined>;
+    /**
      * Allowed values:
      *   - <span pulumi-lang-nodejs="`token`" pulumi-lang-dotnet="`Token`" pulumi-lang-go="`token`" pulumi-lang-python="`token`" pulumi-lang-yaml="`token`" pulumi-lang-java="`token`" pulumi-lang-hcl="`token`">`token`</span>
+     *   - <span pulumi-lang-nodejs="`basic`" pulumi-lang-dotnet="`Basic`" pulumi-lang-go="`basic`" pulumi-lang-python="`basic`" pulumi-lang-yaml="`basic`" pulumi-lang-java="`basic`" pulumi-lang-hcl="`basic`">`basic`</span>
      *   - <span pulumi-lang-nodejs="`oauth`" pulumi-lang-dotnet="`Oauth`" pulumi-lang-go="`oauth`" pulumi-lang-python="`oauth`" pulumi-lang-yaml="`oauth`" pulumi-lang-java="`oauth`" pulumi-lang-hcl="`oauth`">`oauth`</span>
      *   - <span pulumi-lang-nodejs="`oauthInteractive`" pulumi-lang-dotnet="`OauthInteractive`" pulumi-lang-go="`oauthInteractive`" pulumi-lang-python="`oauth_interactive`" pulumi-lang-yaml="`oauthInteractive`" pulumi-lang-java="`oauthInteractive`" pulumi-lang-hcl="`oauth_interactive`">`oauthInteractive`</span>
      *      Defaults to <span pulumi-lang-nodejs="`token`" pulumi-lang-dotnet="`Token`" pulumi-lang-go="`token`" pulumi-lang-python="`token`" pulumi-lang-yaml="`token`" pulumi-lang-java="`token`" pulumi-lang-hcl="`token`">`token`</span>.
@@ -109,6 +118,8 @@ export class ProviderScim extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ProviderScimState | undefined;
+            resourceInputs["authBasicPassword"] = state?.authBasicPassword;
+            resourceInputs["authBasicUser"] = state?.authBasicUser;
             resourceInputs["authMode"] = state?.authMode;
             resourceInputs["authOauth"] = state?.authOauth;
             resourceInputs["authOauthParams"] = state?.authOauthParams;
@@ -130,6 +141,8 @@ export class ProviderScim extends pulumi.CustomResource {
             if (args?.url === undefined && !opts.urn) {
                 throw new Error("Missing required property 'url'");
             }
+            resourceInputs["authBasicPassword"] = args?.authBasicPassword ? pulumi.secret(args.authBasicPassword) : undefined;
+            resourceInputs["authBasicUser"] = args?.authBasicUser;
             resourceInputs["authMode"] = args?.authMode;
             resourceInputs["authOauth"] = args?.authOauth;
             resourceInputs["authOauthParams"] = args?.authOauthParams;
@@ -148,7 +161,7 @@ export class ProviderScim extends pulumi.CustomResource {
             resourceInputs["url"] = args?.url;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["token"] };
+        const secretOpts = { additionalSecretOutputs: ["authBasicPassword", "token"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(ProviderScim.__pulumiType, name, resourceInputs, opts, false /*dependency*/, utilities.getPackage());
     }
@@ -159,8 +172,17 @@ export class ProviderScim extends pulumi.CustomResource {
  */
 export interface ProviderScimState {
     /**
+     * Password used for Basic authentication
+     */
+    authBasicPassword?: pulumi.Input<string | undefined>;
+    /**
+     * Username used for Basic authentication
+     */
+    authBasicUser?: pulumi.Input<string | undefined>;
+    /**
      * Allowed values:
      *   - <span pulumi-lang-nodejs="`token`" pulumi-lang-dotnet="`Token`" pulumi-lang-go="`token`" pulumi-lang-python="`token`" pulumi-lang-yaml="`token`" pulumi-lang-java="`token`" pulumi-lang-hcl="`token`">`token`</span>
+     *   - <span pulumi-lang-nodejs="`basic`" pulumi-lang-dotnet="`Basic`" pulumi-lang-go="`basic`" pulumi-lang-python="`basic`" pulumi-lang-yaml="`basic`" pulumi-lang-java="`basic`" pulumi-lang-hcl="`basic`">`basic`</span>
      *   - <span pulumi-lang-nodejs="`oauth`" pulumi-lang-dotnet="`Oauth`" pulumi-lang-go="`oauth`" pulumi-lang-python="`oauth`" pulumi-lang-yaml="`oauth`" pulumi-lang-java="`oauth`" pulumi-lang-hcl="`oauth`">`oauth`</span>
      *   - <span pulumi-lang-nodejs="`oauthInteractive`" pulumi-lang-dotnet="`OauthInteractive`" pulumi-lang-go="`oauthInteractive`" pulumi-lang-python="`oauth_interactive`" pulumi-lang-yaml="`oauthInteractive`" pulumi-lang-java="`oauthInteractive`" pulumi-lang-hcl="`oauth_interactive`">`oauthInteractive`</span>
      *      Defaults to <span pulumi-lang-nodejs="`token`" pulumi-lang-dotnet="`Token`" pulumi-lang-go="`token`" pulumi-lang-python="`token`" pulumi-lang-yaml="`token`" pulumi-lang-java="`token`" pulumi-lang-hcl="`token`">`token`</span>.
@@ -217,8 +239,17 @@ export interface ProviderScimState {
  */
 export interface ProviderScimArgs {
     /**
+     * Password used for Basic authentication
+     */
+    authBasicPassword?: pulumi.Input<string | undefined>;
+    /**
+     * Username used for Basic authentication
+     */
+    authBasicUser?: pulumi.Input<string | undefined>;
+    /**
      * Allowed values:
      *   - <span pulumi-lang-nodejs="`token`" pulumi-lang-dotnet="`Token`" pulumi-lang-go="`token`" pulumi-lang-python="`token`" pulumi-lang-yaml="`token`" pulumi-lang-java="`token`" pulumi-lang-hcl="`token`">`token`</span>
+     *   - <span pulumi-lang-nodejs="`basic`" pulumi-lang-dotnet="`Basic`" pulumi-lang-go="`basic`" pulumi-lang-python="`basic`" pulumi-lang-yaml="`basic`" pulumi-lang-java="`basic`" pulumi-lang-hcl="`basic`">`basic`</span>
      *   - <span pulumi-lang-nodejs="`oauth`" pulumi-lang-dotnet="`Oauth`" pulumi-lang-go="`oauth`" pulumi-lang-python="`oauth`" pulumi-lang-yaml="`oauth`" pulumi-lang-java="`oauth`" pulumi-lang-hcl="`oauth`">`oauth`</span>
      *   - <span pulumi-lang-nodejs="`oauthInteractive`" pulumi-lang-dotnet="`OauthInteractive`" pulumi-lang-go="`oauthInteractive`" pulumi-lang-python="`oauth_interactive`" pulumi-lang-yaml="`oauthInteractive`" pulumi-lang-java="`oauthInteractive`" pulumi-lang-hcl="`oauth_interactive`">`oauthInteractive`</span>
      *      Defaults to <span pulumi-lang-nodejs="`token`" pulumi-lang-dotnet="`Token`" pulumi-lang-go="`token`" pulumi-lang-python="`token`" pulumi-lang-yaml="`token`" pulumi-lang-java="`token`" pulumi-lang-hcl="`token`">`token`</span>.

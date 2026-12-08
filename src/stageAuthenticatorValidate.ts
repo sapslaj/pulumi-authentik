@@ -74,6 +74,10 @@ export class StageAuthenticatorValidate extends pulumi.CustomResource {
      * Defaults to <span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`">`1`</span>.
      */
     declare public readonly totpOtpThrottlingFactor: pulumi.Output<number | undefined>;
+    /**
+     * Additional trusted origins for WebAuthn authentication. Matched exactly.
+     */
+    declare public readonly webauthnAdditionalAcceptedOrigins: pulumi.Output<string[] | undefined>;
     declare public readonly webauthnAllowedDeviceTypes: pulumi.Output<string[] | undefined>;
     declare public readonly webauthnHints: pulumi.Output<string[] | undefined>;
     /**
@@ -108,6 +112,7 @@ export class StageAuthenticatorValidate extends pulumi.CustomResource {
             resourceInputs["stageAuthenticatorValidateId"] = state?.stageAuthenticatorValidateId;
             resourceInputs["staticOtpThrottlingFactor"] = state?.staticOtpThrottlingFactor;
             resourceInputs["totpOtpThrottlingFactor"] = state?.totpOtpThrottlingFactor;
+            resourceInputs["webauthnAdditionalAcceptedOrigins"] = state?.webauthnAdditionalAcceptedOrigins;
             resourceInputs["webauthnAllowedDeviceTypes"] = state?.webauthnAllowedDeviceTypes;
             resourceInputs["webauthnHints"] = state?.webauthnHints;
             resourceInputs["webauthnUserVerification"] = state?.webauthnUserVerification;
@@ -126,6 +131,7 @@ export class StageAuthenticatorValidate extends pulumi.CustomResource {
             resourceInputs["stageAuthenticatorValidateId"] = args?.stageAuthenticatorValidateId;
             resourceInputs["staticOtpThrottlingFactor"] = args?.staticOtpThrottlingFactor;
             resourceInputs["totpOtpThrottlingFactor"] = args?.totpOtpThrottlingFactor;
+            resourceInputs["webauthnAdditionalAcceptedOrigins"] = args?.webauthnAdditionalAcceptedOrigins;
             resourceInputs["webauthnAllowedDeviceTypes"] = args?.webauthnAllowedDeviceTypes;
             resourceInputs["webauthnHints"] = args?.webauthnHints;
             resourceInputs["webauthnUserVerification"] = args?.webauthnUserVerification;
@@ -170,6 +176,10 @@ export interface StageAuthenticatorValidateState {
      * Defaults to <span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`">`1`</span>.
      */
     totpOtpThrottlingFactor?: pulumi.Input<number | undefined>;
+    /**
+     * Additional trusted origins for WebAuthn authentication. Matched exactly.
+     */
+    webauthnAdditionalAcceptedOrigins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     webauthnAllowedDeviceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     webauthnHints?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -217,6 +227,10 @@ export interface StageAuthenticatorValidateArgs {
      * Defaults to <span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`">`1`</span>.
      */
     totpOtpThrottlingFactor?: pulumi.Input<number | undefined>;
+    /**
+     * Additional trusted origins for WebAuthn authentication. Matched exactly.
+     */
+    webauthnAdditionalAcceptedOrigins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     webauthnAllowedDeviceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     webauthnHints?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

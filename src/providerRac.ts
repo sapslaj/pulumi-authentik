@@ -43,12 +43,27 @@ export class ProviderRac extends pulumi.CustomResource {
         return obj['__pulumiType'] === ProviderRac.__pulumiType;
     }
 
+    /**
+     * Only devices in this access group can be accessed through this provider. When left empty, every device the user has access to can be accessed.
+     */
+    declare public readonly accessGroup: pulumi.Output<string | undefined>;
+    /**
+     * Allowed values:
+     *   - <span pulumi-lang-nodejs="`static`" pulumi-lang-dotnet="`Static`" pulumi-lang-go="`static`" pulumi-lang-python="`static`" pulumi-lang-yaml="`static`" pulumi-lang-java="`static`" pulumi-lang-hcl="`static`">`static`</span>
+     *   - <span pulumi-lang-nodejs="`prompt`" pulumi-lang-dotnet="`Prompt`" pulumi-lang-go="`prompt`" pulumi-lang-python="`prompt`" pulumi-lang-yaml="`prompt`" pulumi-lang-java="`prompt`" pulumi-lang-hcl="`prompt`">`prompt`</span>
+     *      Defaults to <span pulumi-lang-nodejs="`prompt`" pulumi-lang-dotnet="`Prompt`" pulumi-lang-go="`prompt`" pulumi-lang-python="`prompt`" pulumi-lang-yaml="`prompt`" pulumi-lang-java="`prompt`" pulumi-lang-hcl="`prompt`">`prompt`</span>.
+     */
+    declare public readonly authMode: pulumi.Output<string | undefined>;
     declare public readonly authenticationFlow: pulumi.Output<string | undefined>;
     declare public readonly authorizationFlow: pulumi.Output<string>;
     /**
      * Format: hours=1;minutes=2;seconds=3. Defaults to `seconds=0`.
      */
     declare public readonly connectionExpiry: pulumi.Output<string | undefined>;
+    /**
+     * Maximum concurrent connections to a single device. Can be set to -1 to disable the limit. Defaults to <span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`">`1`</span>.
+     */
+    declare public readonly maximumConnections: pulumi.Output<number | undefined>;
     declare public readonly name: pulumi.Output<string>;
     declare public readonly propertyMappings: pulumi.Output<string[] | undefined>;
     declare public readonly providerRacId: pulumi.Output<string>;
@@ -70,9 +85,12 @@ export class ProviderRac extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ProviderRacState | undefined;
+            resourceInputs["accessGroup"] = state?.accessGroup;
+            resourceInputs["authMode"] = state?.authMode;
             resourceInputs["authenticationFlow"] = state?.authenticationFlow;
             resourceInputs["authorizationFlow"] = state?.authorizationFlow;
             resourceInputs["connectionExpiry"] = state?.connectionExpiry;
+            resourceInputs["maximumConnections"] = state?.maximumConnections;
             resourceInputs["name"] = state?.name;
             resourceInputs["propertyMappings"] = state?.propertyMappings;
             resourceInputs["providerRacId"] = state?.providerRacId;
@@ -82,9 +100,12 @@ export class ProviderRac extends pulumi.CustomResource {
             if (args?.authorizationFlow === undefined && !opts.urn) {
                 throw new Error("Missing required property 'authorizationFlow'");
             }
+            resourceInputs["accessGroup"] = args?.accessGroup;
+            resourceInputs["authMode"] = args?.authMode;
             resourceInputs["authenticationFlow"] = args?.authenticationFlow;
             resourceInputs["authorizationFlow"] = args?.authorizationFlow;
             resourceInputs["connectionExpiry"] = args?.connectionExpiry;
+            resourceInputs["maximumConnections"] = args?.maximumConnections;
             resourceInputs["name"] = args?.name;
             resourceInputs["propertyMappings"] = args?.propertyMappings;
             resourceInputs["providerRacId"] = args?.providerRacId;
@@ -99,12 +120,27 @@ export class ProviderRac extends pulumi.CustomResource {
  * Input properties used for looking up and filtering ProviderRac resources.
  */
 export interface ProviderRacState {
+    /**
+     * Only devices in this access group can be accessed through this provider. When left empty, every device the user has access to can be accessed.
+     */
+    accessGroup?: pulumi.Input<string | undefined>;
+    /**
+     * Allowed values:
+     *   - <span pulumi-lang-nodejs="`static`" pulumi-lang-dotnet="`Static`" pulumi-lang-go="`static`" pulumi-lang-python="`static`" pulumi-lang-yaml="`static`" pulumi-lang-java="`static`" pulumi-lang-hcl="`static`">`static`</span>
+     *   - <span pulumi-lang-nodejs="`prompt`" pulumi-lang-dotnet="`Prompt`" pulumi-lang-go="`prompt`" pulumi-lang-python="`prompt`" pulumi-lang-yaml="`prompt`" pulumi-lang-java="`prompt`" pulumi-lang-hcl="`prompt`">`prompt`</span>
+     *      Defaults to <span pulumi-lang-nodejs="`prompt`" pulumi-lang-dotnet="`Prompt`" pulumi-lang-go="`prompt`" pulumi-lang-python="`prompt`" pulumi-lang-yaml="`prompt`" pulumi-lang-java="`prompt`" pulumi-lang-hcl="`prompt`">`prompt`</span>.
+     */
+    authMode?: pulumi.Input<string | undefined>;
     authenticationFlow?: pulumi.Input<string | undefined>;
     authorizationFlow?: pulumi.Input<string | undefined>;
     /**
      * Format: hours=1;minutes=2;seconds=3. Defaults to `seconds=0`.
      */
     connectionExpiry?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum concurrent connections to a single device. Can be set to -1 to disable the limit. Defaults to <span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`">`1`</span>.
+     */
+    maximumConnections?: pulumi.Input<number | undefined>;
     name?: pulumi.Input<string | undefined>;
     propertyMappings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     providerRacId?: pulumi.Input<string | undefined>;
@@ -118,12 +154,27 @@ export interface ProviderRacState {
  * The set of arguments for constructing a ProviderRac resource.
  */
 export interface ProviderRacArgs {
+    /**
+     * Only devices in this access group can be accessed through this provider. When left empty, every device the user has access to can be accessed.
+     */
+    accessGroup?: pulumi.Input<string | undefined>;
+    /**
+     * Allowed values:
+     *   - <span pulumi-lang-nodejs="`static`" pulumi-lang-dotnet="`Static`" pulumi-lang-go="`static`" pulumi-lang-python="`static`" pulumi-lang-yaml="`static`" pulumi-lang-java="`static`" pulumi-lang-hcl="`static`">`static`</span>
+     *   - <span pulumi-lang-nodejs="`prompt`" pulumi-lang-dotnet="`Prompt`" pulumi-lang-go="`prompt`" pulumi-lang-python="`prompt`" pulumi-lang-yaml="`prompt`" pulumi-lang-java="`prompt`" pulumi-lang-hcl="`prompt`">`prompt`</span>
+     *      Defaults to <span pulumi-lang-nodejs="`prompt`" pulumi-lang-dotnet="`Prompt`" pulumi-lang-go="`prompt`" pulumi-lang-python="`prompt`" pulumi-lang-yaml="`prompt`" pulumi-lang-java="`prompt`" pulumi-lang-hcl="`prompt`">`prompt`</span>.
+     */
+    authMode?: pulumi.Input<string | undefined>;
     authenticationFlow?: pulumi.Input<string | undefined>;
     authorizationFlow: pulumi.Input<string>;
     /**
      * Format: hours=1;minutes=2;seconds=3. Defaults to `seconds=0`.
      */
     connectionExpiry?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum concurrent connections to a single device. Can be set to -1 to disable the limit. Defaults to <span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`">`1`</span>.
+     */
+    maximumConnections?: pulumi.Input<number | undefined>;
     name?: pulumi.Input<string | undefined>;
     propertyMappings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     providerRacId?: pulumi.Input<string | undefined>;

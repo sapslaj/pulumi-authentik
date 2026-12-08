@@ -86,6 +86,14 @@ export class SourceLdap extends pulumi.CustomResource {
     declare public readonly propertyMappings: pulumi.Output<string[] | undefined>;
     declare public readonly propertyMappingsGroups: pulumi.Output<string[] | undefined>;
     declare public readonly serverUri: pulumi.Output<string>;
+    /**
+     * Authentication method used for LDAP synchronization and writeback.
+     * Allowed values:
+     *   - <span pulumi-lang-nodejs="`simple`" pulumi-lang-dotnet="`Simple`" pulumi-lang-go="`simple`" pulumi-lang-python="`simple`" pulumi-lang-yaml="`simple`" pulumi-lang-java="`simple`" pulumi-lang-hcl="`simple`">`simple`</span>
+     *   - <span pulumi-lang-nodejs="`saslExternal`" pulumi-lang-dotnet="`SaslExternal`" pulumi-lang-go="`saslExternal`" pulumi-lang-python="`sasl_external`" pulumi-lang-yaml="`saslExternal`" pulumi-lang-java="`saslExternal`" pulumi-lang-hcl="`sasl_external`">`saslExternal`</span>
+     *      Defaults to <span pulumi-lang-nodejs="`simple`" pulumi-lang-dotnet="`Simple`" pulumi-lang-go="`simple`" pulumi-lang-python="`simple`" pulumi-lang-yaml="`simple`" pulumi-lang-java="`simple`" pulumi-lang-hcl="`simple`">`simple`</span>.
+     */
+    declare public readonly serviceBindMethod: pulumi.Output<string | undefined>;
     declare public readonly slug: pulumi.Output<string>;
     /**
      * Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`" pulumi-lang-hcl="`false`">`false`</span>.
@@ -163,6 +171,7 @@ export class SourceLdap extends pulumi.CustomResource {
             resourceInputs["propertyMappings"] = state?.propertyMappings;
             resourceInputs["propertyMappingsGroups"] = state?.propertyMappingsGroups;
             resourceInputs["serverUri"] = state?.serverUri;
+            resourceInputs["serviceBindMethod"] = state?.serviceBindMethod;
             resourceInputs["slug"] = state?.slug;
             resourceInputs["sni"] = state?.sni;
             resourceInputs["sourceLdapId"] = state?.sourceLdapId;
@@ -209,6 +218,7 @@ export class SourceLdap extends pulumi.CustomResource {
             resourceInputs["propertyMappings"] = args?.propertyMappings;
             resourceInputs["propertyMappingsGroups"] = args?.propertyMappingsGroups;
             resourceInputs["serverUri"] = args?.serverUri;
+            resourceInputs["serviceBindMethod"] = args?.serviceBindMethod;
             resourceInputs["slug"] = args?.slug;
             resourceInputs["sni"] = args?.sni;
             resourceInputs["sourceLdapId"] = args?.sourceLdapId;
@@ -277,6 +287,14 @@ export interface SourceLdapState {
     propertyMappings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     propertyMappingsGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     serverUri?: pulumi.Input<string | undefined>;
+    /**
+     * Authentication method used for LDAP synchronization and writeback.
+     * Allowed values:
+     *   - <span pulumi-lang-nodejs="`simple`" pulumi-lang-dotnet="`Simple`" pulumi-lang-go="`simple`" pulumi-lang-python="`simple`" pulumi-lang-yaml="`simple`" pulumi-lang-java="`simple`" pulumi-lang-hcl="`simple`">`simple`</span>
+     *   - <span pulumi-lang-nodejs="`saslExternal`" pulumi-lang-dotnet="`SaslExternal`" pulumi-lang-go="`saslExternal`" pulumi-lang-python="`sasl_external`" pulumi-lang-yaml="`saslExternal`" pulumi-lang-java="`saslExternal`" pulumi-lang-hcl="`sasl_external`">`saslExternal`</span>
+     *      Defaults to <span pulumi-lang-nodejs="`simple`" pulumi-lang-dotnet="`Simple`" pulumi-lang-go="`simple`" pulumi-lang-python="`simple`" pulumi-lang-yaml="`simple`" pulumi-lang-java="`simple`" pulumi-lang-hcl="`simple`">`simple`</span>.
+     */
+    serviceBindMethod?: pulumi.Input<string | undefined>;
     slug?: pulumi.Input<string | undefined>;
     /**
      * Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`" pulumi-lang-hcl="`false`">`false`</span>.
@@ -373,6 +391,14 @@ export interface SourceLdapArgs {
     propertyMappings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     propertyMappingsGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     serverUri: pulumi.Input<string>;
+    /**
+     * Authentication method used for LDAP synchronization and writeback.
+     * Allowed values:
+     *   - <span pulumi-lang-nodejs="`simple`" pulumi-lang-dotnet="`Simple`" pulumi-lang-go="`simple`" pulumi-lang-python="`simple`" pulumi-lang-yaml="`simple`" pulumi-lang-java="`simple`" pulumi-lang-hcl="`simple`">`simple`</span>
+     *   - <span pulumi-lang-nodejs="`saslExternal`" pulumi-lang-dotnet="`SaslExternal`" pulumi-lang-go="`saslExternal`" pulumi-lang-python="`sasl_external`" pulumi-lang-yaml="`saslExternal`" pulumi-lang-java="`saslExternal`" pulumi-lang-hcl="`sasl_external`">`saslExternal`</span>
+     *      Defaults to <span pulumi-lang-nodejs="`simple`" pulumi-lang-dotnet="`Simple`" pulumi-lang-go="`simple`" pulumi-lang-python="`simple`" pulumi-lang-yaml="`simple`" pulumi-lang-java="`simple`" pulumi-lang-hcl="`simple`">`simple`</span>.
+     */
+    serviceBindMethod?: pulumi.Input<string | undefined>;
     slug: pulumi.Input<string>;
     /**
      * Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`" pulumi-lang-hcl="`false`">`false`</span>.

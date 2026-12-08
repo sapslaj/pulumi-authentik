@@ -45,6 +45,11 @@ export class StageSource extends pulumi.CustomResource {
 
     declare public readonly name: pulumi.Output<string>;
     /**
+     * Source matching failures for which the flow is resumed instead of denied. No source connection is created. Allowed values:
+     *   - <span pulumi-lang-nodejs="`missingProperty`" pulumi-lang-dotnet="`MissingProperty`" pulumi-lang-go="`missingProperty`" pulumi-lang-python="`missing_property`" pulumi-lang-yaml="`missingProperty`" pulumi-lang-java="`missingProperty`" pulumi-lang-hcl="`missing_property`">`missingProperty`</span>
+     */
+    declare public readonly resumeOnMatchFailures: pulumi.Output<string[] | undefined>;
+    /**
      * Format: hours=1;minutes=2;seconds=3. Defaults to `minutes=10`.
      */
     declare public readonly resumeTimeout: pulumi.Output<string | undefined>;
@@ -65,12 +70,14 @@ export class StageSource extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as StageSourceState | undefined;
             resourceInputs["name"] = state?.name;
+            resourceInputs["resumeOnMatchFailures"] = state?.resumeOnMatchFailures;
             resourceInputs["resumeTimeout"] = state?.resumeTimeout;
             resourceInputs["source"] = state?.source;
             resourceInputs["stageSourceId"] = state?.stageSourceId;
         } else {
             const args = argsOrState as StageSourceArgs | undefined;
             resourceInputs["name"] = args?.name;
+            resourceInputs["resumeOnMatchFailures"] = args?.resumeOnMatchFailures;
             resourceInputs["resumeTimeout"] = args?.resumeTimeout;
             resourceInputs["source"] = args?.source;
             resourceInputs["stageSourceId"] = args?.stageSourceId;
@@ -86,6 +93,11 @@ export class StageSource extends pulumi.CustomResource {
 export interface StageSourceState {
     name?: pulumi.Input<string | undefined>;
     /**
+     * Source matching failures for which the flow is resumed instead of denied. No source connection is created. Allowed values:
+     *   - <span pulumi-lang-nodejs="`missingProperty`" pulumi-lang-dotnet="`MissingProperty`" pulumi-lang-go="`missingProperty`" pulumi-lang-python="`missing_property`" pulumi-lang-yaml="`missingProperty`" pulumi-lang-java="`missingProperty`" pulumi-lang-hcl="`missing_property`">`missingProperty`</span>
+     */
+    resumeOnMatchFailures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Format: hours=1;minutes=2;seconds=3. Defaults to `minutes=10`.
      */
     resumeTimeout?: pulumi.Input<string | undefined>;
@@ -98,6 +110,11 @@ export interface StageSourceState {
  */
 export interface StageSourceArgs {
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Source matching failures for which the flow is resumed instead of denied. No source connection is created. Allowed values:
+     *   - <span pulumi-lang-nodejs="`missingProperty`" pulumi-lang-dotnet="`MissingProperty`" pulumi-lang-go="`missingProperty`" pulumi-lang-python="`missing_property`" pulumi-lang-yaml="`missingProperty`" pulumi-lang-java="`missingProperty`" pulumi-lang-hcl="`missing_property`">`missingProperty`</span>
+     */
+    resumeOnMatchFailures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Format: hours=1;minutes=2;seconds=3. Defaults to `minutes=10`.
      */

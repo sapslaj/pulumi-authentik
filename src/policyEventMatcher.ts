@@ -47,7 +47,6 @@ export class PolicyEventMatcher extends pulumi.CustomResource {
     /**
      * Allowed values:
      *   - `authentik.commands`
-     *   - `authentik.tenants`
      *   - `authentik.tasks`
      *   - `authentik.admin`
      *   - `authentik.api`
@@ -107,6 +106,7 @@ export class PolicyEventMatcher extends pulumi.CustomResource {
      *   - `authentik.stages.user_logout`
      *   - `authentik.stages.user_write`
      *   - `authentik.tasks.schedules`
+     *   - `authentik.tenants`
      *   - `authentik.brands`
      *   - `authentik.blueprints`
      *   - `authentik.enterprise.agents`
@@ -114,6 +114,7 @@ export class PolicyEventMatcher extends pulumi.CustomResource {
      *   - `authentik.enterprise.endpoints.connectors.agent`
      *   - `authentik.enterprise.endpoints.connectors.fleet`
      *   - `authentik.enterprise.endpoints.connectors.google_chrome`
+     *   - `authentik.enterprise.endpoints.connectors.microsoft_intune`
      *   - `authentik.enterprise.lifecycle`
      *   - `authentik.enterprise.policies.unique_password`
      *   - `authentik.enterprise.providers.google_workspace`
@@ -137,7 +138,6 @@ export class PolicyEventMatcher extends pulumi.CustomResource {
     declare public readonly executionLogging: pulumi.Output<boolean | undefined>;
     /**
      * Allowed values:
-     *   - `authentik_tenants.domain`
      *   - `authentik_core.group`
      *   - `authentik_core.user`
      *   - `authentik_core.application`
@@ -177,7 +177,6 @@ export class PolicyEventMatcher extends pulumi.CustomResource {
      *   - `authentik_providers_oauth2.oauth2dynamicclientregistration`
      *   - `authentik_providers_proxy.proxyprovider`
      *   - `authentik_providers_rac.racprovider`
-     *   - `authentik_providers_rac.endpoint`
      *   - `authentik_providers_rac.racpropertymapping`
      *   - `authentik_providers_radius.radiusprovider`
      *   - `authentik_providers_radius.radiusproviderpropertymapping`
@@ -187,6 +186,8 @@ export class PolicyEventMatcher extends pulumi.CustomResource {
      *   - `authentik_providers_scim.scimmapping`
      *   - `authentik_rbac.role`
      *   - `authentik_rbac.initialpermissions`
+     *   - `authentik_rbac.custompermission`
+     *   - `authentik_rbac.permissioncheck`
      *   - `authentik_sources_kerberos.kerberossource`
      *   - `authentik_sources_kerberos.kerberossourcepropertymapping`
      *   - `authentik_sources_kerberos.userkerberossourceconnection`
@@ -248,10 +249,12 @@ export class PolicyEventMatcher extends pulumi.CustomResource {
      *   - `authentik_agents.agent`
      *   - `authentik_endpoints_connectors_fleet.fleetconnector`
      *   - `authentik_endpoints_connectors_google_chrome.googlechromeconnector`
+     *   - `authentik_endpoints_connectors_microsoft_intune.microsoftintuneconnector`
      *   - `authentik_lifecycle.lifecyclerule`
      *   - `authentik_lifecycle.lifecycleiteration`
      *   - `authentik_lifecycle.review`
      *   - `authentik_lifecycle.useroffboarding`
+     *   - `authentik_lifecycle.userexpirationrule`
      *   - `authentik_policies_unique_password.uniquepasswordpolicy`
      *   - `authentik_providers_google_workspace.googleworkspaceprovider`
      *   - `authentik_providers_google_workspace.googleworkspaceprovidermapping`
@@ -319,7 +322,6 @@ export interface PolicyEventMatcherState {
     /**
      * Allowed values:
      *   - `authentik.commands`
-     *   - `authentik.tenants`
      *   - `authentik.tasks`
      *   - `authentik.admin`
      *   - `authentik.api`
@@ -379,6 +381,7 @@ export interface PolicyEventMatcherState {
      *   - `authentik.stages.user_logout`
      *   - `authentik.stages.user_write`
      *   - `authentik.tasks.schedules`
+     *   - `authentik.tenants`
      *   - `authentik.brands`
      *   - `authentik.blueprints`
      *   - `authentik.enterprise.agents`
@@ -386,6 +389,7 @@ export interface PolicyEventMatcherState {
      *   - `authentik.enterprise.endpoints.connectors.agent`
      *   - `authentik.enterprise.endpoints.connectors.fleet`
      *   - `authentik.enterprise.endpoints.connectors.google_chrome`
+     *   - `authentik.enterprise.endpoints.connectors.microsoft_intune`
      *   - `authentik.enterprise.lifecycle`
      *   - `authentik.enterprise.policies.unique_password`
      *   - `authentik.enterprise.providers.google_workspace`
@@ -409,7 +413,6 @@ export interface PolicyEventMatcherState {
     executionLogging?: pulumi.Input<boolean | undefined>;
     /**
      * Allowed values:
-     *   - `authentik_tenants.domain`
      *   - `authentik_core.group`
      *   - `authentik_core.user`
      *   - `authentik_core.application`
@@ -449,7 +452,6 @@ export interface PolicyEventMatcherState {
      *   - `authentik_providers_oauth2.oauth2dynamicclientregistration`
      *   - `authentik_providers_proxy.proxyprovider`
      *   - `authentik_providers_rac.racprovider`
-     *   - `authentik_providers_rac.endpoint`
      *   - `authentik_providers_rac.racpropertymapping`
      *   - `authentik_providers_radius.radiusprovider`
      *   - `authentik_providers_radius.radiusproviderpropertymapping`
@@ -459,6 +461,8 @@ export interface PolicyEventMatcherState {
      *   - `authentik_providers_scim.scimmapping`
      *   - `authentik_rbac.role`
      *   - `authentik_rbac.initialpermissions`
+     *   - `authentik_rbac.custompermission`
+     *   - `authentik_rbac.permissioncheck`
      *   - `authentik_sources_kerberos.kerberossource`
      *   - `authentik_sources_kerberos.kerberossourcepropertymapping`
      *   - `authentik_sources_kerberos.userkerberossourceconnection`
@@ -520,10 +524,12 @@ export interface PolicyEventMatcherState {
      *   - `authentik_agents.agent`
      *   - `authentik_endpoints_connectors_fleet.fleetconnector`
      *   - `authentik_endpoints_connectors_google_chrome.googlechromeconnector`
+     *   - `authentik_endpoints_connectors_microsoft_intune.microsoftintuneconnector`
      *   - `authentik_lifecycle.lifecyclerule`
      *   - `authentik_lifecycle.lifecycleiteration`
      *   - `authentik_lifecycle.review`
      *   - `authentik_lifecycle.useroffboarding`
+     *   - `authentik_lifecycle.userexpirationrule`
      *   - `authentik_policies_unique_password.uniquepasswordpolicy`
      *   - `authentik_providers_google_workspace.googleworkspaceprovider`
      *   - `authentik_providers_google_workspace.googleworkspaceprovidermapping`
@@ -555,7 +561,6 @@ export interface PolicyEventMatcherArgs {
     /**
      * Allowed values:
      *   - `authentik.commands`
-     *   - `authentik.tenants`
      *   - `authentik.tasks`
      *   - `authentik.admin`
      *   - `authentik.api`
@@ -615,6 +620,7 @@ export interface PolicyEventMatcherArgs {
      *   - `authentik.stages.user_logout`
      *   - `authentik.stages.user_write`
      *   - `authentik.tasks.schedules`
+     *   - `authentik.tenants`
      *   - `authentik.brands`
      *   - `authentik.blueprints`
      *   - `authentik.enterprise.agents`
@@ -622,6 +628,7 @@ export interface PolicyEventMatcherArgs {
      *   - `authentik.enterprise.endpoints.connectors.agent`
      *   - `authentik.enterprise.endpoints.connectors.fleet`
      *   - `authentik.enterprise.endpoints.connectors.google_chrome`
+     *   - `authentik.enterprise.endpoints.connectors.microsoft_intune`
      *   - `authentik.enterprise.lifecycle`
      *   - `authentik.enterprise.policies.unique_password`
      *   - `authentik.enterprise.providers.google_workspace`
@@ -645,7 +652,6 @@ export interface PolicyEventMatcherArgs {
     executionLogging?: pulumi.Input<boolean | undefined>;
     /**
      * Allowed values:
-     *   - `authentik_tenants.domain`
      *   - `authentik_core.group`
      *   - `authentik_core.user`
      *   - `authentik_core.application`
@@ -685,7 +691,6 @@ export interface PolicyEventMatcherArgs {
      *   - `authentik_providers_oauth2.oauth2dynamicclientregistration`
      *   - `authentik_providers_proxy.proxyprovider`
      *   - `authentik_providers_rac.racprovider`
-     *   - `authentik_providers_rac.endpoint`
      *   - `authentik_providers_rac.racpropertymapping`
      *   - `authentik_providers_radius.radiusprovider`
      *   - `authentik_providers_radius.radiusproviderpropertymapping`
@@ -695,6 +700,8 @@ export interface PolicyEventMatcherArgs {
      *   - `authentik_providers_scim.scimmapping`
      *   - `authentik_rbac.role`
      *   - `authentik_rbac.initialpermissions`
+     *   - `authentik_rbac.custompermission`
+     *   - `authentik_rbac.permissioncheck`
      *   - `authentik_sources_kerberos.kerberossource`
      *   - `authentik_sources_kerberos.kerberossourcepropertymapping`
      *   - `authentik_sources_kerberos.userkerberossourceconnection`
@@ -756,10 +763,12 @@ export interface PolicyEventMatcherArgs {
      *   - `authentik_agents.agent`
      *   - `authentik_endpoints_connectors_fleet.fleetconnector`
      *   - `authentik_endpoints_connectors_google_chrome.googlechromeconnector`
+     *   - `authentik_endpoints_connectors_microsoft_intune.microsoftintuneconnector`
      *   - `authentik_lifecycle.lifecyclerule`
      *   - `authentik_lifecycle.lifecycleiteration`
      *   - `authentik_lifecycle.review`
      *   - `authentik_lifecycle.useroffboarding`
+     *   - `authentik_lifecycle.userexpirationrule`
      *   - `authentik_policies_unique_password.uniquepasswordpolicy`
      *   - `authentik_providers_google_workspace.googleworkspaceprovider`
      *   - `authentik_providers_google_workspace.googleworkspaceprovidermapping`

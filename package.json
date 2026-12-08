@@ -1,6 +1,6 @@
 {
   "name": "@sapslaj/pulumi-authentik",
-  "version": "2026.8.2",
+  "version": "2026.11.0",
   "description": "A Pulumi provider dynamically bridged from authentik.",
   "repository": "https://github.com/sapslaj/pulumi-authentik",
   "main": "dist/index.js",
@@ -18,8 +18,8 @@
     "version": "1.5.1",
     "parameterization": {
       "name": "authentik",
-      "version": "2026.8.2",
-      "value": "eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL2dvYXV0aGVudGlrL2F1dGhlbnRpayIsInZlcnNpb24iOiIyMDI2LjguMiJ9fQ=="
+      "version": "2026.11.0",
+      "value": "eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL2dvYXV0aGVudGlrL2F1dGhlbnRpayIsInZlcnNpb24iOiIyMDI2LjExLjAifX0="
     }
   },
   "types": "dist/index.d.ts"

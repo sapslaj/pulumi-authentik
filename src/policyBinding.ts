@@ -44,6 +44,10 @@ export class PolicyBinding extends pulumi.CustomResource {
     }
 
     /**
+     * Execute the policy but ignore its result. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`" pulumi-lang-hcl="`false`">`false`</span>.
+     */
+    declare public readonly dryRun: pulumi.Output<boolean | undefined>;
+    /**
      * Defaults to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>.
      */
     declare public readonly enabled: pulumi.Output<boolean | undefined>;
@@ -91,6 +95,7 @@ export class PolicyBinding extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as PolicyBindingState | undefined;
+            resourceInputs["dryRun"] = state?.dryRun;
             resourceInputs["enabled"] = state?.enabled;
             resourceInputs["failureResult"] = state?.failureResult;
             resourceInputs["group"] = state?.group;
@@ -109,6 +114,7 @@ export class PolicyBinding extends pulumi.CustomResource {
             if (args?.target === undefined && !opts.urn) {
                 throw new Error("Missing required property 'target'");
             }
+            resourceInputs["dryRun"] = args?.dryRun;
             resourceInputs["enabled"] = args?.enabled;
             resourceInputs["failureResult"] = args?.failureResult;
             resourceInputs["group"] = args?.group;
@@ -129,6 +135,10 @@ export class PolicyBinding extends pulumi.CustomResource {
  * Input properties used for looking up and filtering PolicyBinding resources.
  */
 export interface PolicyBindingState {
+    /**
+     * Execute the policy but ignore its result. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`" pulumi-lang-hcl="`false`">`false`</span>.
+     */
+    dryRun?: pulumi.Input<boolean | undefined>;
     /**
      * Defaults to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>.
      */
@@ -169,6 +179,10 @@ export interface PolicyBindingState {
  * The set of arguments for constructing a PolicyBinding resource.
  */
 export interface PolicyBindingArgs {
+    /**
+     * Execute the policy but ignore its result. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`" pulumi-lang-hcl="`false`">`false`</span>.
+     */
+    dryRun?: pulumi.Input<boolean | undefined>;
     /**
      * Defaults to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>.
      */

@@ -10,7 +10,6 @@ export function getGroups(args?: GetGroupsArgs, opts?: pulumi.InvokeOptions): Pr
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("authentik:index/getGroups:getGroups", {
-        "attributes": args.attributes,
         "id": args.id,
         "includeUsers": args.includeUsers,
         "isSuperuser": args.isSuperuser,
@@ -26,7 +25,6 @@ export function getGroups(args?: GetGroupsArgs, opts?: pulumi.InvokeOptions): Pr
  * A collection of arguments for invoking getGroups.
  */
 export interface GetGroupsArgs {
-    attributes?: string;
     id?: string;
     includeUsers?: boolean;
     isSuperuser?: boolean;
@@ -41,7 +39,6 @@ export interface GetGroupsArgs {
  * A collection of values returned by getGroups.
  */
 export interface GetGroupsResult {
-    readonly attributes?: string;
     readonly groups: outputs.GetGroupsGroup[];
     readonly id: string;
     readonly includeUsers?: boolean;
@@ -56,7 +53,6 @@ export function getGroupsOutput(args?: GetGroupsOutputArgs, opts?: pulumi.Invoke
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("authentik:index/getGroups:getGroups", {
-        "attributes": args.attributes,
         "id": args.id,
         "includeUsers": args.includeUsers,
         "isSuperuser": args.isSuperuser,
@@ -72,7 +68,6 @@ export function getGroupsOutput(args?: GetGroupsOutputArgs, opts?: pulumi.Invoke
  * A collection of arguments for invoking getGroups.
  */
 export interface GetGroupsOutputArgs {
-    attributes?: pulumi.Input<string | undefined>;
     id?: pulumi.Input<string | undefined>;
     includeUsers?: pulumi.Input<boolean | undefined>;
     isSuperuser?: pulumi.Input<boolean | undefined>;

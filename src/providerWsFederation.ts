@@ -63,6 +63,15 @@ export class ProviderWsFederation extends pulumi.CustomResource {
      *      Defaults to `http://www.w3.org/2001/04/xmlenc#sha256`.
      */
     declare public readonly digestAlgorithm: pulumi.Output<string | undefined>;
+    /**
+     * Allowed values:
+     *   - `http://www.w3.org/2001/04/xmlenc#aes128-cbc`
+     *   - `http://www.w3.org/2001/04/xmlenc#aes256-cbc`
+     *   - `http://www.w3.org/2009/xmlenc11#aes128-gcm`
+     *   - `http://www.w3.org/2009/xmlenc11#aes256-gcm`
+     *      Defaults to `http://www.w3.org/2009/xmlenc11#aes256-gcm`.
+     */
+    declare public readonly encryptionAlgorithm: pulumi.Output<string | undefined>;
     declare public readonly encryptionKp: pulumi.Output<string | undefined>;
     declare public readonly invalidationFlow: pulumi.Output<string>;
     declare public readonly name: pulumi.Output<string>;
@@ -118,6 +127,7 @@ export class ProviderWsFederation extends pulumi.CustomResource {
             resourceInputs["authnContextClassRefMapping"] = state?.authnContextClassRefMapping;
             resourceInputs["authorizationFlow"] = state?.authorizationFlow;
             resourceInputs["digestAlgorithm"] = state?.digestAlgorithm;
+            resourceInputs["encryptionAlgorithm"] = state?.encryptionAlgorithm;
             resourceInputs["encryptionKp"] = state?.encryptionKp;
             resourceInputs["invalidationFlow"] = state?.invalidationFlow;
             resourceInputs["name"] = state?.name;
@@ -151,6 +161,7 @@ export class ProviderWsFederation extends pulumi.CustomResource {
             resourceInputs["authnContextClassRefMapping"] = args?.authnContextClassRefMapping;
             resourceInputs["authorizationFlow"] = args?.authorizationFlow;
             resourceInputs["digestAlgorithm"] = args?.digestAlgorithm;
+            resourceInputs["encryptionAlgorithm"] = args?.encryptionAlgorithm;
             resourceInputs["encryptionKp"] = args?.encryptionKp;
             resourceInputs["invalidationFlow"] = args?.invalidationFlow;
             resourceInputs["name"] = args?.name;
@@ -194,6 +205,15 @@ export interface ProviderWsFederationState {
      *      Defaults to `http://www.w3.org/2001/04/xmlenc#sha256`.
      */
     digestAlgorithm?: pulumi.Input<string | undefined>;
+    /**
+     * Allowed values:
+     *   - `http://www.w3.org/2001/04/xmlenc#aes128-cbc`
+     *   - `http://www.w3.org/2001/04/xmlenc#aes256-cbc`
+     *   - `http://www.w3.org/2009/xmlenc11#aes128-gcm`
+     *   - `http://www.w3.org/2009/xmlenc11#aes256-gcm`
+     *      Defaults to `http://www.w3.org/2009/xmlenc11#aes256-gcm`.
+     */
+    encryptionAlgorithm?: pulumi.Input<string | undefined>;
     encryptionKp?: pulumi.Input<string | undefined>;
     invalidationFlow?: pulumi.Input<string | undefined>;
     name?: pulumi.Input<string | undefined>;
@@ -255,6 +275,15 @@ export interface ProviderWsFederationArgs {
      *      Defaults to `http://www.w3.org/2001/04/xmlenc#sha256`.
      */
     digestAlgorithm?: pulumi.Input<string | undefined>;
+    /**
+     * Allowed values:
+     *   - `http://www.w3.org/2001/04/xmlenc#aes128-cbc`
+     *   - `http://www.w3.org/2001/04/xmlenc#aes256-cbc`
+     *   - `http://www.w3.org/2009/xmlenc11#aes128-gcm`
+     *   - `http://www.w3.org/2009/xmlenc11#aes256-gcm`
+     *      Defaults to `http://www.w3.org/2009/xmlenc11#aes256-gcm`.
+     */
+    encryptionAlgorithm?: pulumi.Input<string | undefined>;
     encryptionKp?: pulumi.Input<string | undefined>;
     invalidationFlow: pulumi.Input<string>;
     name?: pulumi.Input<string | undefined>;

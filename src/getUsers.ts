@@ -10,7 +10,6 @@ export function getUsers(args?: GetUsersArgs, opts?: pulumi.InvokeOptions): Prom
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("authentik:index/getUsers:getUsers", {
-        "attributes": args.attributes,
         "email": args.email,
         "groupsByNames": args.groupsByNames,
         "groupsByPks": args.groupsByPks,
@@ -31,7 +30,6 @@ export function getUsers(args?: GetUsersArgs, opts?: pulumi.InvokeOptions): Prom
  * A collection of arguments for invoking getUsers.
  */
 export interface GetUsersArgs {
-    attributes?: string;
     email?: string;
     groupsByNames?: string[];
     groupsByPks?: string[];
@@ -51,7 +49,6 @@ export interface GetUsersArgs {
  * A collection of values returned by getUsers.
  */
 export interface GetUsersResult {
-    readonly attributes?: string;
     readonly email?: string;
     readonly groupsByNames?: string[];
     readonly groupsByPks?: string[];
@@ -71,7 +68,6 @@ export function getUsersOutput(args?: GetUsersOutputArgs, opts?: pulumi.InvokeOu
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("authentik:index/getUsers:getUsers", {
-        "attributes": args.attributes,
         "email": args.email,
         "groupsByNames": args.groupsByNames,
         "groupsByPks": args.groupsByPks,
@@ -92,7 +88,6 @@ export function getUsersOutput(args?: GetUsersOutputArgs, opts?: pulumi.InvokeOu
  * A collection of arguments for invoking getUsers.
  */
 export interface GetUsersOutputArgs {
-    attributes?: pulumi.Input<string | undefined>;
     email?: pulumi.Input<string | undefined>;
     groupsByNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     groupsByPks?: pulumi.Input<pulumi.Input<string>[] | undefined>;

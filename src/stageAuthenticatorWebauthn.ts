@@ -44,6 +44,10 @@ export class StageAuthenticatorWebauthn extends pulumi.CustomResource {
     }
 
     /**
+     * Additional trusted origins for WebAuthn registration. Matched exactly.
+     */
+    declare public readonly additionalAcceptedOrigins: pulumi.Output<string[] | undefined>;
+    /**
      * Allowed values:
      *   - <span pulumi-lang-nodejs="`platform`" pulumi-lang-dotnet="`Platform`" pulumi-lang-go="`platform`" pulumi-lang-python="`platform`" pulumi-lang-yaml="`platform`" pulumi-lang-java="`platform`" pulumi-lang-hcl="`platform`">`platform`</span>
      *   - `cross-platform`
@@ -89,6 +93,7 @@ export class StageAuthenticatorWebauthn extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as StageAuthenticatorWebauthnState | undefined;
+            resourceInputs["additionalAcceptedOrigins"] = state?.additionalAcceptedOrigins;
             resourceInputs["authenticatorAttachment"] = state?.authenticatorAttachment;
             resourceInputs["configureFlow"] = state?.configureFlow;
             resourceInputs["deviceTypeRestrictions"] = state?.deviceTypeRestrictions;
@@ -101,6 +106,7 @@ export class StageAuthenticatorWebauthn extends pulumi.CustomResource {
             resourceInputs["userVerification"] = state?.userVerification;
         } else {
             const args = argsOrState as StageAuthenticatorWebauthnArgs | undefined;
+            resourceInputs["additionalAcceptedOrigins"] = args?.additionalAcceptedOrigins;
             resourceInputs["authenticatorAttachment"] = args?.authenticatorAttachment;
             resourceInputs["configureFlow"] = args?.configureFlow;
             resourceInputs["deviceTypeRestrictions"] = args?.deviceTypeRestrictions;
@@ -121,6 +127,10 @@ export class StageAuthenticatorWebauthn extends pulumi.CustomResource {
  * Input properties used for looking up and filtering StageAuthenticatorWebauthn resources.
  */
 export interface StageAuthenticatorWebauthnState {
+    /**
+     * Additional trusted origins for WebAuthn registration. Matched exactly.
+     */
+    additionalAcceptedOrigins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Allowed values:
      *   - <span pulumi-lang-nodejs="`platform`" pulumi-lang-dotnet="`Platform`" pulumi-lang-go="`platform`" pulumi-lang-python="`platform`" pulumi-lang-yaml="`platform`" pulumi-lang-java="`platform`" pulumi-lang-hcl="`platform`">`platform`</span>
@@ -159,6 +169,10 @@ export interface StageAuthenticatorWebauthnState {
  * The set of arguments for constructing a StageAuthenticatorWebauthn resource.
  */
 export interface StageAuthenticatorWebauthnArgs {
+    /**
+     * Additional trusted origins for WebAuthn registration. Matched exactly.
+     */
+    additionalAcceptedOrigins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Allowed values:
      *   - <span pulumi-lang-nodejs="`platform`" pulumi-lang-dotnet="`Platform`" pulumi-lang-go="`platform`" pulumi-lang-python="`platform`" pulumi-lang-yaml="`platform`" pulumi-lang-java="`platform`" pulumi-lang-hcl="`platform`">`platform`</span>

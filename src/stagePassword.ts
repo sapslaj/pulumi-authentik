@@ -53,6 +53,18 @@ export class StagePassword extends pulumi.CustomResource {
      * Defaults to <span pulumi-lang-nodejs="`5`" pulumi-lang-dotnet="`5`" pulumi-lang-go="`5`" pulumi-lang-python="`5`" pulumi-lang-yaml="`5`" pulumi-lang-java="`5`" pulumi-lang-hcl="`5`">`5`</span>.
      */
     declare public readonly failedAttemptsBeforeCancel: pulumi.Output<number | undefined>;
+    /**
+     * How many consecutive failed attempts lock the user's password until an administrator unlocks it. Set to 0 to never lock. Defaults to <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span>.
+     */
+    declare public readonly failedAttemptsBeforeLockout: pulumi.Output<number | undefined>;
+    /**
+     * Warning shown when the user has one password attempt remaining. Leave blank to show no warning.
+     */
+    declare public readonly lastAttemptWarningMessage: pulumi.Output<string | undefined>;
+    /**
+     * Message shown when the user's password has been locked. Leave blank to show a generic authentication error.
+     */
+    declare public readonly lockoutMessage: pulumi.Output<string | undefined>;
     declare public readonly name: pulumi.Output<string>;
     declare public readonly stagePasswordId: pulumi.Output<string>;
 
@@ -73,6 +85,9 @@ export class StagePassword extends pulumi.CustomResource {
             resourceInputs["backends"] = state?.backends;
             resourceInputs["configureFlow"] = state?.configureFlow;
             resourceInputs["failedAttemptsBeforeCancel"] = state?.failedAttemptsBeforeCancel;
+            resourceInputs["failedAttemptsBeforeLockout"] = state?.failedAttemptsBeforeLockout;
+            resourceInputs["lastAttemptWarningMessage"] = state?.lastAttemptWarningMessage;
+            resourceInputs["lockoutMessage"] = state?.lockoutMessage;
             resourceInputs["name"] = state?.name;
             resourceInputs["stagePasswordId"] = state?.stagePasswordId;
         } else {
@@ -84,6 +99,9 @@ export class StagePassword extends pulumi.CustomResource {
             resourceInputs["backends"] = args?.backends;
             resourceInputs["configureFlow"] = args?.configureFlow;
             resourceInputs["failedAttemptsBeforeCancel"] = args?.failedAttemptsBeforeCancel;
+            resourceInputs["failedAttemptsBeforeLockout"] = args?.failedAttemptsBeforeLockout;
+            resourceInputs["lastAttemptWarningMessage"] = args?.lastAttemptWarningMessage;
+            resourceInputs["lockoutMessage"] = args?.lockoutMessage;
             resourceInputs["name"] = args?.name;
             resourceInputs["stagePasswordId"] = args?.stagePasswordId;
         }
@@ -106,6 +124,18 @@ export interface StagePasswordState {
      * Defaults to <span pulumi-lang-nodejs="`5`" pulumi-lang-dotnet="`5`" pulumi-lang-go="`5`" pulumi-lang-python="`5`" pulumi-lang-yaml="`5`" pulumi-lang-java="`5`" pulumi-lang-hcl="`5`">`5`</span>.
      */
     failedAttemptsBeforeCancel?: pulumi.Input<number | undefined>;
+    /**
+     * How many consecutive failed attempts lock the user's password until an administrator unlocks it. Set to 0 to never lock. Defaults to <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span>.
+     */
+    failedAttemptsBeforeLockout?: pulumi.Input<number | undefined>;
+    /**
+     * Warning shown when the user has one password attempt remaining. Leave blank to show no warning.
+     */
+    lastAttemptWarningMessage?: pulumi.Input<string | undefined>;
+    /**
+     * Message shown when the user's password has been locked. Leave blank to show a generic authentication error.
+     */
+    lockoutMessage?: pulumi.Input<string | undefined>;
     name?: pulumi.Input<string | undefined>;
     stagePasswordId?: pulumi.Input<string | undefined>;
 }
@@ -124,6 +154,18 @@ export interface StagePasswordArgs {
      * Defaults to <span pulumi-lang-nodejs="`5`" pulumi-lang-dotnet="`5`" pulumi-lang-go="`5`" pulumi-lang-python="`5`" pulumi-lang-yaml="`5`" pulumi-lang-java="`5`" pulumi-lang-hcl="`5`">`5`</span>.
      */
     failedAttemptsBeforeCancel?: pulumi.Input<number | undefined>;
+    /**
+     * How many consecutive failed attempts lock the user's password until an administrator unlocks it. Set to 0 to never lock. Defaults to <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span>.
+     */
+    failedAttemptsBeforeLockout?: pulumi.Input<number | undefined>;
+    /**
+     * Warning shown when the user has one password attempt remaining. Leave blank to show no warning.
+     */
+    lastAttemptWarningMessage?: pulumi.Input<string | undefined>;
+    /**
+     * Message shown when the user's password has been locked. Leave blank to show a generic authentication error.
+     */
+    lockoutMessage?: pulumi.Input<string | undefined>;
     name?: pulumi.Input<string | undefined>;
     stagePasswordId?: pulumi.Input<string | undefined>;
 }
